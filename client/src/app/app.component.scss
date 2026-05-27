@@ -1,0 +1,33 @@
+.tab-nav {
+  background: #fff;
+  border-bottom: 2px solid #e0e0e0;
+  display: flex;
+  overflow-x: auto;
+}
+
+.tab-link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+
+  &:hover {
+    color: #1565c0;
+  }
+
+  &.active {
+    color: #1565c0;
+    border-bottom-color: #1565c0;
+  }
+}
+
+.content-area {
+  min-height: calc(100vh - 112px);
+  background: #f5f7fa;
+}

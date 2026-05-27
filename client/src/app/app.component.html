@@ -1,0 +1,11 @@
+<app-header></app-header>
+
+<nav class="tab-nav" role="navigation" aria-label="Main navigation">
+  <a routerLink="/news" routerLinkActive="active" [routerLinkActiveOptions]="{exact:false}" class="tab-link">News</a>
+  <a routerLink="/worker-demo" routerLinkActive="active" class="tab-link">Web Worker</a>
+  <a routerLink="/memory-demo" routerLinkActive="active" class="tab-link">Memory Demo</a>
+</nav>
+
+<main class="content-area">
+  <router-outlet></router-outlet>
+</main>

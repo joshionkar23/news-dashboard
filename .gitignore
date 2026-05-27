@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Angular
+client/node_modules/
+client/dist/
+client/.angular/
+
+# Env
+.env
+.env.*
+
+# System
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

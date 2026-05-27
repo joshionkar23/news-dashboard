@@ -1,0 +1,22 @@
+<article class="news-card">
+  <a [href]="article.url" target="_blank" rel="noopener noreferrer" class="card-link">
+    <div class="card-image-wrap">
+      <img
+        *ngIf="article.urlToImage"
+        [src]="article.urlToImage"
+        [alt]="article.title"
+        class="card-image"
+        loading="lazy"
+      />
+      <div *ngIf="!article.urlToImage" class="card-image-placeholder">No Image</div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="source-name">{{ article.source.name }}</span>
+        <span class="pub-date">{{ formattedDate }}</span>
+      </div>
+      <h2 class="card-title">{{ article.title }}</h2>
+      <p class="card-description">{{ article.description }}</p>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,87 @@
+<section class="worker-demo">
+  <header class="page-header">
+    <h2>Web Worker Demo</h2>
+    <p class="sub">
+      Compare main-thread blocking vs. off-thread computation using the
+      <code>Web Workers API</code>.
+    </p>
+  </header>
+
+  <!-- Live UI-health indicator -->
+  <div class="ui-health">
+    <span class="label">UI Health Counter (ticks every 50ms):</span>
+    <strong class="counter">{{ counter }}</strong>
+    <span>— watch it freeze when running on the main thread!</span>
+  </div>
+
+  <div class="demo-grid">
+    <!-- Main Thread card -->
+    <div class="demo-card bad">
+      <div class="card-badge bad-badge">Main Thread (Bad)</div>
+      <p>
+        Sorts <strong>{{ DATA_SIZE | number }}</strong> random numbers
+        <em>synchronously</em> on the main thread. This <strong>blocks the
+        event loop</strong> and causes UI jank — the counter above freezes.
+      </p>
+      <button
+        (click)="runMainThread()"
+        [disabled]="isRunningMain || isRunningWorker"
+        class="btn btn-danger"
+      >
+        {{ isRunningMain ? 'Running&hellip;' : 'Sort on Main Thread' }}
+      </button>
+      <div *ngIf="mainThreadTime !== null" class="result">
+        Finished in <strong>{{ mainThreadTime }} ms</strong>
+        <br /><small>Counter was frozen during this time</small>
+      </div>
+    </div>
+
+    <!-- Web Worker card -->
+    <div class="demo-card good">
+      <div class="card-badge good-badge">Web Worker (Good)</div>
+      <p>
+        Same sort runs in a <strong>background thread</strong>. The main thread
+        is free — the counter keeps ticking and the UI stays interactive.
+      </p>
+      <button
+        (click)="runWithWorker()"
+        [disabled]="isRunningMain || isRunningWorker || !workerSupported"
+        class="btn btn-primary"
+      >
+        {{ isRunningWorker ? 'Running in worker&hellip;' : 'Sort with Web Worker' }}
+      </button>
+      <div *ngIf="!workerSupported" class="result warn">
+        Web Workers are not supported in this environment (SSR).
+      </div>
+      <div *ngIf="workerTime !== null" class="result">
+        Finished in <strong>{{ workerTime }} ms</strong>
+        <br /><small>Counter kept running throughout!</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code explanation -->
+  <div class="code-note">
+    <h4>Key pattern</h4>
+    <pre><code>// Spawn a dedicated worker for the heavy task
+const worker = new Worker(
+  new URL('./workers/heavy.worker', import.meta.url),
+  {{ '{ type: \'module\' }' }}
+);
+worker.postMessage({{ '{ action: \'sort\', data }' }});
+worker.onmessage = ({{ '{ data }' }}) => {{ '{' }}
+  // Back on main thread with the result — UI was never blocked
+  console.log('sorted', data.length, 'items');
+  worker.terminate();
+{{ '}' }};</code></pre>
+    <h4>Transferable objects (bonus)</h4>
+    <p>
+      For large <code>ArrayBuffer</code> or <code>TypedArray</code> payloads you
+      can use <em>Transferable objects</em> to move ownership (zero-copy) instead
+      of structured-clone:
+    </p>
+    <pre><code>const buffer = new Float64Array(data).buffer;
+// Transfer the underlying ArrayBuffer — zero serialisation cost
+worker.postMessage({{ '{ action: \'sort\', buffer }' }}, [buffer]);</code></pre>
+  </div>
+</section>

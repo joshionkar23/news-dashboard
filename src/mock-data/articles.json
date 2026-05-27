@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "totalResults": 2,
+  "articles": [
+    {
+      "source": { "id": null, "name": "Demo News" },
+      "author": "Demo Author",
+      "title": "Sample Article One",
+      "description": "This is a sample article used for local development and demoing the news-dashboard PoC.",
+      "url": "https://example.com/sample-article-1",
+      "urlToImage": "https://via.placeholder.com/800x400.png?text=Sample+1",
+      "publishedAt": "2026-05-26T12:00:00Z",
+      "content": "Full sample content for article one."
+    },
+    {
+      "source": { "id": null, "name": "Demo News" },
+      "author": "Demo Author",
+      "title": "Sample Article Two",
+      "description": "This is another sample article used for local development.",
+      "url": "https://example.com/sample-article-2",
+      "urlToImage": "https://via.placeholder.com/800x400.png?text=Sample+2",
+      "publishedAt": "2026-05-25T08:30:00Z",
+      "content": "Full sample content for article two."
+    }
+  ]
+}
