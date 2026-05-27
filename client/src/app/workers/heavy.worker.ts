@@ -1,5 +1,3 @@
-/// <reference lib="webworker" />
-
 export interface SortMessage {
   action: 'sort';
   data: number[];

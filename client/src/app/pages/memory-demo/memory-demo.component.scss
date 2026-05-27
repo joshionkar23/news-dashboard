@@ -210,18 +210,16 @@ pre {
 
   code { 
     font-family: 'Fira Code', Consolas, monospace;
-    color: #cdd6f4; // Explicitly set text color
-    background: transparent; // Ensure no conflicting background
+    color: #cdd6f4;
+    background: transparent;
   }
   
-  // Fix text selection visibility
   &::selection,
   code::selection {
-    background: #89b4fa; // Light blue background
-    color: #1e1e2e;      // Dark text for contrast
+    background: #89b4fa;
+    color: #1e1e2e;
   }
   
-  // Firefox support
   &::-moz-selection,
   code::-moz-selection {
     background: #89b4fa;

@@ -57,9 +57,7 @@ describe('NewsService', () => {
 
   it('should return cached TransferState value without making an HTTP request', () => {
       const transferState = TestBed.inject(TransferState);
-      // import makeStateKey from the platform-browser package for proper typing
       const { makeStateKey } = require('@angular/platform-browser');
-      // Use a non-generic call pattern to avoid ts-jest typing issues in this environment
       const key = (makeStateKey as any)('top-headlines');
     transferState.set(key, mockResponse);
 

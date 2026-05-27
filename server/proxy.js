@@ -8,9 +8,8 @@ const PORT = process.env.PORT || 4000;
 const NEWSAPI_KEY = process.env.NEWSAPI_KEY || '';
 const USE_MOCK = (process.env.USE_MOCK_DATA || 'true').toLowerCase() === 'true';
 
-// Simple in-memory cache
 const cache = new Map();
-const CACHE_TTL_MS = 30 * 1000; // 30 seconds for demo
+const CACHE_TTL_MS = 30 * 1000;
 
 function setCache(key, value) {
   cache.set(key, { value, ts: Date.now() });
@@ -52,7 +51,6 @@ app.get('/api/top-headlines', async (req, res) => {
 });
 
 app.get('/api/article', (req, res) => {
-  // newsapi.org doesn't have a single-article endpoint, so client should use article url from results.
   res.status(400).json({ error: 'Use /api/top-headlines and select an article from results' });
 });
 

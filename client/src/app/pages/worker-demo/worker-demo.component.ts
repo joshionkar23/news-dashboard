@@ -26,7 +26,6 @@ export class WorkerDemoComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.workerSupported = typeof Worker !== 'undefined';
-      // Animate the counter to show UI is alive
       this.timerRef = setInterval(() => this.counter++, 50);
     }
   }
@@ -35,11 +34,9 @@ export class WorkerDemoComponent implements OnInit, OnDestroy {
     return Array.from({ length: this.DATA_SIZE }, () => Math.random() * 1_000_000);
   }
 
-  /** Sort on main thread — blocks the UI (counter freezes) */
   runMainThread(): void {
     this.isRunningMain = true;
     this.mainThreadTime = null;
-    // Flush the frame first so the button state renders, then block
     setTimeout(() => {
       const data = this.generateData();
       const start = performance.now();
@@ -49,15 +46,12 @@ export class WorkerDemoComponent implements OnInit, OnDestroy {
     }, 0);
   }
 
-  /** Sort in a Web Worker — UI stays responsive (counter keeps ticking) */
   runWithWorker(): void {
     if (!isPlatformBrowser(this.platformId) || !this.workerSupported) return;
     this.isRunningWorker = true;
     this.workerTime = null;
 
     const data = this.generateData();
-    // Use a simple relative path here to avoid `import.meta` compilation issues in the test environment.
-    // In production builds Angular's worker bundling will replace this as needed.
     const worker = new Worker('../../workers/heavy.worker', { type: 'module' });
     const start = performance.now();
 

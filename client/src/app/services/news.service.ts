@@ -19,7 +19,7 @@ export class NewsService {
   getTopHeadlines(): Observable<NewsApiResponse> {
     const saved = this.transferState.get(STATE_KEY, null);
     if (saved) {
-      this.transferState.remove(STATE_KEY); // clean up state from DOM after hydration
+      this.transferState.remove(STATE_KEY);
       return of(saved);
     }
     return this.http.get<NewsApiResponse>('/api/top-headlines').pipe(

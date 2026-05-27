@@ -9,7 +9,6 @@ describe('WorkerDemoComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [WorkerDemoComponent],
-      // Use 'server' so no timers or Workers start in jsdom
       providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
     }).compileComponents();
 

@@ -3,12 +3,6 @@ import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/c
 import { Observable } from 'rxjs';
 import { isPlatformServer } from '@angular/common';
 
-/**
- * On the server (Angular Universal / SSR), HttpClient relative URLs like `/api/foo`
- * have no implicit base URL. This interceptor rewrites them to absolute URLs so that
- * Node's HTTP client can resolve the request back to the running Express server
- * (which then proxies /api/* to the newsapi proxy).
- */
 @Injectable()
 export class UniversalRelativeUrlInterceptor implements HttpInterceptor {
   private readonly baseUrl: string;

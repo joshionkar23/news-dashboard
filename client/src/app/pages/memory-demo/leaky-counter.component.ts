@@ -1,11 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { interval } from 'rxjs';
 
-/**
- * LEAKY: subscribes to an interval but never unsubscribes.
- * Every time this component is mounted and destroyed, a new subscription
- * is left running in the background — classic memory leak.
- */
 @Component({
   selector: 'app-leaky-counter',
   template: `
@@ -40,12 +35,9 @@ export class LeakyCounterComponent implements OnInit, OnDestroy {
   count = 0;
 
   ngOnInit(): void {
-    // BUG: subscription is never stored and never unsubscribed
     interval(500).subscribe(() => this.count++);
   }
 
   ngOnDestroy(): void {
-    // Intentionally empty to demonstrate the leak
-    // The interval keeps firing even after this component is destroyed
   }
 }

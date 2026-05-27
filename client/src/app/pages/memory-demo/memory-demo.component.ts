@@ -19,7 +19,6 @@ export class MemoryDemoComponent {
       this.leakyMountCount++;
       this.leakyActiveSubscriptions++;
     }
-    // Note: We DON'T decrement when unmounting - that's the leak!
   }
 
   toggleFixed(): void {
@@ -28,7 +27,6 @@ export class MemoryDemoComponent {
       this.fixedMountCount++;
       this.fixedActiveSubscriptions++;
     } else {
-      // Properly cleaned up!
       if (this.fixedActiveSubscriptions > 0) this.fixedActiveSubscriptions--;
     }
   }

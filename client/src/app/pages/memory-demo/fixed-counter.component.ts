@@ -2,11 +2,6 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { interval, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
-/**
- * FIXED: uses a destroy$ Subject with takeUntil to cleanly unsubscribe.
- * When the component is destroyed, destroy$.next() completes the observable
- * and the interval subscription is properly cleaned up.
- */
 @Component({
   selector: 'app-fixed-counter',
   template: `
@@ -43,12 +38,12 @@ export class FixedCounterComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     interval(500)
-      .pipe(takeUntil(this.destroy$)) // automatically unsubscribes on destroy
+      .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.count++);
   }
 
   ngOnDestroy(): void {
-    this.destroy$.next();   // triggers unsubscription
+    this.destroy$.next();
     this.destroy$.complete();
   }
 }

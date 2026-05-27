@@ -6,7 +6,6 @@
     </p>
   </header>
 
-  <!-- Pattern 1: Observable subscription leak -->
   <div class="pattern-section">
     <h3>Pattern 1 — Observable Subscription Leak</h3>
     <p class="description">
@@ -15,7 +14,6 @@
       lives on after the component is destroyed — wasting memory and CPU.
     </p>
 
-    <!-- Subscription leak indicators -->
     <div class="subscription-tracker">
       <div class="tracker-item bad">
         <span class="tracker-label">🔴 Active Leaky Subscriptions:</span>
@@ -30,7 +28,6 @@
     </div>
 
     <div class="demo-row">
-      <!-- Leaky side -->
       <div class="demo-card bad">
         <div class="card-badge bad-badge">Leaky (Bad)</div>
         <p>
@@ -52,7 +49,6 @@
         </div>
       </div>
 
-      <!-- Fixed side -->
       <div class="demo-card good">
         <div class="card-badge good-badge">Fixed (Good)</div>
         <p>
@@ -76,98 +72,4 @@
     </div>
   </div>
 </section>
-
-    <!-- <div class="code-compare">
-      <div class="code-block bad-code">
-        <div class="code-label bad-label">Bad — no cleanup</div>
-        <pre><code>@Component({{ '{' }} ... {{ '}' }})
-export class LeakyComponent implements OnInit, OnDestroy {{ '{' }}
-  ngOnInit() {{ '{' }}
-    // Subscription stored nowhere, never cancelled
-    interval(500).subscribe(() => this.count++);
-  {{ '}' }}
-  ngOnDestroy() {{ '{' }}{{ '}' }} // empty — leak!
-{{ '}' }}</code></pre>
-      </div>
-
-      <div class="code-block good-code">
-        <div class="code-label good-label">Good — takeUntil pattern</div>
-        <pre><code>@Component({{ '{' }} ... {{ '}' }})
-export class FixedComponent implements OnInit, OnDestroy {{ '{' }}
-  private destroy$ = new Subject&lt;void&gt;();
-
-  ngOnInit() {{ '{' }}
-    interval(500)
-      .pipe(takeUntil(this.destroy$)) // auto-unsubscribes
-      .subscribe(() => this.count++);
-  {{ '}' }}
-  ngOnDestroy() {{ '{' }}
-    this.destroy$.next();    // triggers unsubscription
-    this.destroy$.complete();
-  {{ '}' }}
-{{ '}' }}</code></pre>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="pattern-section">
-    <h3>Pattern 2 — DOM Event Listener Leak</h3>
-    <p class="description">
-      Adding event listeners directly to <code>window</code>, <code>document</code>,
-      or DOM nodes without removing them in <code>ngOnDestroy</code> is another common
-      leak.
-    </p>
-
-    <div class="code-compare">
-      <div class="code-block bad-code">
-        <div class="code-label bad-label">Bad — listener never removed</div>
-        <pre><code>ngOnInit() {{ '{' }}
-  // Adds a new listener on every mount, never removed
-  window.addEventListener('resize', this.onResize);
-{{ '}' }}
-// Missing ngOnDestroy or removeEventListener!</code></pre>
-      </div>
-
-      <div class="code-block good-code">
-        <div class="code-label good-label">Good — Angular's @HostListener or explicit cleanup</div>
-        <pre><code>// Option A: @HostListener handles cleanup automatically
-@HostListener('window:resize', ['$event'])
-onResize(event: Event) {{ '{' }} ... {{ '}' }}
-
-// Option B: manual registration + cleanup
-private onResize = () => {{ '{' }} ... {{ '}' }};
-
-ngOnInit() {{ '{' }}
-  window.addEventListener('resize', this.onResize);
-{{ '}' }}
-ngOnDestroy() {{ '{' }}
-  window.removeEventListener('resize', this.onResize); // cleaned
-{{ '}' }}</code></pre>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="pattern-section tips">
-    <h3>Detection &amp; Profiling Tips</h3>
-    <ul>
-      <li>
-        <strong>Chrome DevTools → Memory tab</strong> — take heap snapshots before
-        and after repeatedly mounting/unmounting; look for growing retained objects.
-      </li>
-      <li>
-        <strong>Chrome DevTools → Performance tab</strong> — record while toggling
-        the leaky component; watch for CPU spikes that don't go away.
-      </li>
-      <li>
-        <strong>Angular DevTools extension</strong> — inspect the component tree
-        and detected change detection cycles.
-      </li>
-      <li>
-        <strong>RxJS Spy / <code>augment()</code></strong> — instrument
-        subscriptions at runtime to count live subscriptions.
-      </li>
-    </ul>
-  </div> -->
 

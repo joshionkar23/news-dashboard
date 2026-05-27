@@ -7,7 +7,6 @@
     </p>
   </header>
 
-  <!-- Live UI-health indicator -->
   <div class="ui-health">
     <span class="label">UI Health Counter (ticks every 50ms):</span>
     <strong class="counter">{{ counter }}</strong>
@@ -15,7 +14,6 @@
   </div>
 
   <div class="demo-grid">
-    <!-- Main Thread card -->
     <div class="demo-card bad">
       <div class="card-badge bad-badge">Main Thread (Bad)</div>
       <p>
@@ -36,7 +34,6 @@
       </div>
     </div>
 
-    <!-- Web Worker card -->
     <div class="demo-card good">
       <div class="card-badge good-badge">Web Worker (Good)</div>
       <p>
@@ -60,17 +57,14 @@
     </div>
   </div>
 
-  <!-- Code explanation -->
   <div class="code-note">
     <h4>Key pattern</h4>
-    <pre><code>// Spawn a dedicated worker for the heavy task
-const worker = new Worker(
+    <pre><code>const worker = new Worker(
   new URL('./workers/heavy.worker', import.meta.url),
   {{ '{ type: \'module\' }' }}
 );
 worker.postMessage({{ '{ action: \'sort\', data }' }});
 worker.onmessage = ({{ '{ data }' }}) => {{ '{' }}
-  // Back on main thread with the result — UI was never blocked
   console.log('sorted', data.length, 'items');
   worker.terminate();
 {{ '}' }};</code></pre>
@@ -81,7 +75,6 @@ worker.onmessage = ({{ '{ data }' }}) => {{ '{' }}
       of structured-clone:
     </p>
     <pre><code>const buffer = new Float64Array(data).buffer;
-// Transfer the underlying ArrayBuffer — zero serialisation cost
 worker.postMessage({{ '{ action: \'sort\', buffer }' }}, [buffer]);</code></pre>
   </div>
 </section>
